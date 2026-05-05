@@ -1,4 +1,4 @@
-# Kalkulator Indonesia Pro
+# Kalkulator Indonesia Pro v2
 
 Kalkulator web app canggih yang dirancang khusus untuk pengguna Indonesia. Dibangun dengan HTML, CSS, dan JavaScript murni tanpa framework.
 
@@ -8,11 +8,15 @@ Kalkulator web app canggih yang dirancang khusus untuk pengguna Indonesia. Diban
 - **Format Rupiah (Rp)** — Toggle untuk menampilkan prefix "Rp" di depan angka
 - **Format Angka Indonesia** — Otomatis mengubah `10000000` menjadi `10.000.000` (menggunakan titik sebagai pemisah ribuan dan koma sebagai desimal). Fitur ini aktif secara default dan bisa dimatikan.
 
-### Kalkulasi
-- **Operasi Aritmatika Dasar** — Penjumlahan, pengurangan, perkalian, pembagian
-- **Akar Kuadrat (√)** — Menghitung akar kuadrat
-- **Persentase (%)** — Menghitung persentase
-- **Fungsi Memori** — MC (Hapus Memori), MR (Panggil Memori), M+ (Tambah ke Memori), M- (Kurang dari Memori)
+### 3 Mode Kalkulator
+1. **Standar** — Kalkulator basic dengan operasi aritmatika, memori, akar kuadrat, persentase
+2. **Ilmiah (Scientific)** — Fungsi trigonometri (sin, cos, tan), logaritma (log, ln), faktorial (n!), pangkat (x^y, x²), konstanta (π, e), absolut (|x|), invers (1/x)
+3. **Konversi Mata Uang** — Konverter offline 11 mata uang (IDR, USD, EUR, SGD, MYR, JPY, GBP, AUD, CNY, KRW, SAR)
+
+### Alat Keuangan
+- **Kalkulator Pajak** — PPN 11%, PPN 12%, PPh 21 (5%-35%), atau kustom
+- **Kalkulator Diskon** — Hitung harga akhir, jumlah hemat, persentase diskon
+- **Kalkulator Cicilan/KPR** — Hitung cicilan bulanan dengan bunga anuitas (flat rate)
 
 ### 6 Tema Warna
 1. **Default** — Tema gelap modern dengan aksen ungu
@@ -31,10 +35,13 @@ Kalkulator web app canggih yang dirancang khusus untuk pengguna Indonesia. Diban
 
 ### Extra Miles
 - **Riwayat Kalkulasi** — Simpan hingga 50 kalkulasi terakhir, klik untuk menggunakan kembali
+- **Export Riwayat ke CSV** — Unduh riwayat kalkulasi sebagai file CSV
+- **Volume Slider** — Atur volume suara klik (shift+klik atau long press ikon suara)
 - **Keyboard Support** — Gunakan keyboard untuk input (0-9, +, -, *, /, Enter, Esc, Backspace)
 - **Copy to Clipboard** — Salin hasil dengan format Rupiah ke clipboard
-- **Sound Feedback** — Efek suara klik yang halus (bisa dimatikan)
-- **Persistent Preferences** — Semua pengaturan tersimpan di browser (tema, format, riwayat)
+- **Sound Feedback** — Efek suara klik yang halus dengan volume yang bisa diatur
+- **Auto-format Input** — Input di alat keuangan otomatis diformat dengan pemisah ribuan
+- **Persistent Preferences** — Semua pengaturan tersimpan di browser (tema, format, mode, volume, riwayat)
 - **Touch Support** — Mendukung touch screen untuk drag dan operasi
 - **Responsive Design** — Menyesuaikan ukuran layar perangkat apapun
 - **Ripple Animation** — Efek animasi tombol yang smooth

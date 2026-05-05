@@ -1,6 +1,7 @@
 /* ============================================
-   Kalkulator Indonesia Pro - Stylesheet
+   Kalkulator Indonesia Pro v2 - Stylesheet
    6 Themes, Floating Window, Drag & Resize
+   Scientific, Financial Tools, Converter
    ============================================ */
 
 /* ---------- Reset & Base ---------- */
@@ -930,6 +931,379 @@ body.theme-ocean {
     --scrollbar-thumb: #045a8d;
 }
 
+/* ---------- Mode Tabs ---------- */
+.mode-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    background: var(--bg-panel);
+    border-radius: 10px;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.mode-tab {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-tab:hover {
+    background: var(--bg-button);
+    color: var(--text-button);
+    transform: none;
+}
+
+.mode-tab.active {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+}
+
+/* ---------- Scientific Buttons ---------- */
+.scientific-buttons {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.sci-fn {
+    font-size: 0.9em !important;
+    padding: 12px 6px !important;
+    font-weight: 600;
+}
+
+.sci-fn sup {
+    font-size: 0.7em;
+}
+
+/* ---------- Financial Tools Panel ---------- */
+.tools-panel {
+    display: none;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--bg-panel);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    animation: slideDown 0.2s ease;
+    flex-direction: column;
+}
+
+.tools-panel.open {
+    display: flex;
+}
+
+.tools-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    background: var(--bg-button);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.tool-tab {
+    flex: 1;
+    padding: 6px 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.tool-tab:hover {
+    color: var(--text-button);
+    transform: none;
+}
+
+.tool-tab.active {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+}
+
+.tool-content {
+    display: none;
+}
+
+.tool-content.active {
+    display: block;
+}
+
+.tool-row {
+    margin-bottom: 10px;
+}
+
+.tool-row.hidden {
+    display: none;
+}
+
+.tool-row label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.tool-input, .tool-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-display);
+    color: var(--text-display);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+}
+
+.tool-input:focus, .tool-select:focus {
+    border-color: var(--bg-operator);
+}
+
+.tool-select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238b90a0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+}
+
+.tool-select option {
+    background: var(--bg-calc);
+    color: var(--text-display);
+}
+
+.tool-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--bg-operator);
+    color: var(--text-operator);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin-bottom: 10px;
+}
+
+.tool-btn:hover {
+    background: var(--bg-operator-hover);
+    transform: none;
+}
+
+.tool-btn:active {
+    background: var(--bg-operator-active);
+}
+
+.tool-result {
+    font-size: 13px;
+    color: var(--text-display);
+}
+
+.tool-result .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 500;
+}
+
+.tool-result .result-row:last-child {
+    border-bottom: none;
+}
+
+.tool-result .result-row.total {
+    font-weight: 700;
+    color: var(--bg-equals);
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+.tool-result .result-row.discount span:last-child {
+    color: var(--bg-clear);
+}
+
+.tool-error {
+    color: var(--bg-clear);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ---------- Currency Converter ---------- */
+.converter-panel {
+    padding: 4px 0;
+}
+
+.converter-panel.hidden {
+    display: none;
+}
+
+.converter-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.converter-col {
+    flex: 1;
+}
+
+.converter-col label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.swap-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-button);
+    color: var(--text-button);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+.swap-btn:hover {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+    transform: none;
+}
+
+.converter-note {
+    font-size: 10px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+    text-align: center;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* ---------- Volume Slider ---------- */
+.volume-slider-container {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: var(--bg-panel);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    animation: slideDown 0.15s ease;
+}
+
+.volume-slider-container.open {
+    display: flex;
+}
+
+.volume-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.volume-range {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--bg-button);
+    border-radius: 2px;
+    outline: none;
+}
+
+.volume-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-operator);
+    cursor: pointer;
+    border: none;
+}
+
+.volume-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-operator);
+    cursor: pointer;
+    border: none;
+}
+
+.volume-value {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    min-width: 32px;
+    text-align: right;
+}
+
+/* ---------- History Actions ---------- */
+.history-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.history-export {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: 1px solid var(--border-color);
+    color: var(--bg-operator);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.history-export:hover {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+    border-color: var(--bg-operator);
+    transform: none;
+}
+
+/* ---------- Hidden utility ---------- */
+.hidden {
+    display: none !important;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 400px) {
     .calculator-wrapper {
@@ -956,5 +1330,14 @@ body.theme-ocean {
 
     .theme-panel {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .converter-row {
+        flex-direction: column;
+    }
+
+    .swap-btn {
+        align-self: center;
+        transform: rotate(90deg);
     }
 }
