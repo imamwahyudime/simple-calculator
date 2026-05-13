@@ -1,47 +1,348 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator with Memory (Classic Colors)</title>
+    <title>Kalkulator Indonesia Pro v2</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="calculator">
-        <input type="text" id="display" readonly placeholder="0">
-        <div class="buttons">
-            <button onclick="memoryClear()" class="function">MC</button>
-            <button onclick="memoryRecall()" class="function">MR</button>
-            <button onclick="memoryAdd()" class="function">M+</button>
-            <button onclick="memorySubtract()" class="function">M-</button>
+    <!-- Background overlay for floating mode -->
+    <div id="bg-overlay"></div>
 
-            <button onclick="clearDisplay()" class="clear">AC</button>
-            <button onclick="deleteLast()" class="clear">DEL</button>
-            <button onclick="calculateSqrt()" class="function">√</button>
-            <button onclick="calculatePercent()" class="function">%</button>
-
-            <button onclick="appendNumber('7')">7</button>
-            <button onclick="appendNumber('8')">8</button>
-            <button onclick="appendNumber('9')">9</button>
-            <button onclick="appendOperator('/')" class="operator">÷</button>
-
-            <button onclick="appendNumber('4')">4</button>
-            <button onclick="appendNumber('5')">5</button>
-            <button onclick="appendNumber('6')">6</button>
-            <button onclick="appendOperator('*')" class="operator">×</button>
-
-            <button onclick="appendNumber('1')">1</button>
-            <button onclick="appendNumber('2')">2</button>
-            <button onclick="appendNumber('3')">3</button>
-            <button onclick="appendOperator('-')" class="operator">−</button>
-
-            <button onclick="appendNumber('0')" class="zero">0</button>
-            <button onclick="appendDecimal()">.</button>
-            <button onclick="appendOperator('+')" class="operator">+</button>
-            <button onclick="calculateResult()" class="equals">=</button>
-
+    <div class="calculator-wrapper" id="calcWrapper">
+        <!-- Drag handle / Title bar -->
+        <div class="title-bar" id="titleBar">
+            <div class="title-bar-left">
+                <span class="title-dot red"></span>
+                <span class="title-dot yellow"></span>
+                <span class="title-dot green"></span>
+                <span class="title-text">Kalkulator Indonesia Pro</span>
+            </div>
+            <div class="title-bar-right">
+                <button class="title-btn" id="btnMinimize" title="Minimize">&#8722;</button>
+                <button class="title-btn" id="btnPopup" title="Pop Out Window">&#8599;</button>
+                <button class="title-btn" id="btnMaxRestore" title="Maximize / Restore">&#9633;</button>
+            </div>
         </div>
+
+        <div class="calculator" id="calculator">
+            <!-- Settings Bar -->
+            <div class="settings-bar">
+                <div class="setting-group">
+                    <label class="toggle-label" title="Tampilkan prefix Rupiah (Rp)">
+                        <input type="checkbox" id="toggleRupiah">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">Rp</span>
+                    </label>
+                    <label class="toggle-label" title="Format angka Indonesia (10.000.000)">
+                        <input type="checkbox" id="toggleFormat" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">ID Format</span>
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <button class="icon-btn" id="btnTheme" title="Ganti Tema">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </button>
+                    <button class="icon-btn" id="btnHistory" title="Riwayat Kalkulasi">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </button>
+                    <button class="icon-btn" id="btnCopy" title="Salin Hasil">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button>
+                    <button class="icon-btn" id="btnTools" title="Alat Keuangan">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mode Tabs -->
+            <div class="mode-tabs" id="modeTabs">
+                <button class="mode-tab active" data-mode="standard">Standar</button>
+                <button class="mode-tab" data-mode="scientific">Ilmiah</button>
+                <button class="mode-tab" data-mode="converter">Konversi</button>
+            </div>
+
+            <!-- Theme Selector Panel -->
+            <div class="theme-panel" id="themePanel">
+                <div class="theme-option" data-theme="default">
+                    <span class="theme-preview default-preview"></span>
+                    <span>Default</span>
+                </div>
+                <div class="theme-option" data-theme="light">
+                    <span class="theme-preview light-preview"></span>
+                    <span>Ringan</span>
+                </div>
+                <div class="theme-option" data-theme="colorful">
+                    <span class="theme-preview colorful-preview"></span>
+                    <span>Indah</span>
+                </div>
+                <div class="theme-option" data-theme="dark">
+                    <span class="theme-preview dark-preview"></span>
+                    <span>Dark Mode</span>
+                </div>
+                <div class="theme-option" data-theme="sepia">
+                    <span class="theme-preview sepia-preview"></span>
+                    <span>Sepia</span>
+                </div>
+                <div class="theme-option" data-theme="ocean">
+                    <span class="theme-preview ocean-preview"></span>
+                    <span>Samudra</span>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>Riwayat Kalkulasi</h3>
+                    <div class="history-actions">
+                        <button class="history-export" id="btnExportHistory" title="Ekspor ke CSV">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            CSV
+                        </button>
+                        <button class="history-clear" id="btnClearHistory">Hapus Semua</button>
+                    </div>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="history-empty">Belum ada riwayat</p>
+                </div>
+            </div>
+
+            <!-- Financial Tools Panel -->
+            <div class="tools-panel" id="toolsPanel">
+                <div class="tools-tabs">
+                    <button class="tool-tab active" data-tool="tax">Pajak</button>
+                    <button class="tool-tab" data-tool="discount">Diskon</button>
+                    <button class="tool-tab" data-tool="loan">Cicilan</button>
+                </div>
+
+                <!-- Tax Calculator -->
+                <div class="tool-content active" id="toolTax">
+                    <div class="tool-row">
+                        <label>Jumlah (Rp)</label>
+                        <input type="text" id="taxAmount" placeholder="1.000.000" class="tool-input">
+                    </div>
+                    <div class="tool-row">
+                        <label>Jenis Pajak</label>
+                        <select id="taxType" class="tool-select">
+                            <option value="ppn">PPN 11%</option>
+                            <option value="ppn12">PPN 12%</option>
+                            <option value="pph21_5">PPh 21 (5%)</option>
+                            <option value="pph21_15">PPh 21 (15%)</option>
+                            <option value="pph21_25">PPh 21 (25%)</option>
+                            <option value="pph21_30">PPh 21 (30%)</option>
+                            <option value="pph21_35">PPh 21 (35%)</option>
+                            <option value="custom">Kustom...</option>
+                        </select>
+                    </div>
+                    <div class="tool-row hidden" id="customTaxRow">
+                        <label>Persentase (%)</label>
+                        <input type="number" id="customTaxRate" placeholder="10" class="tool-input" min="0" max="100" step="0.1">
+                    </div>
+                    <button class="tool-btn" id="btnCalcTax">Hitung Pajak</button>
+                    <div class="tool-result" id="taxResult"></div>
+                </div>
+
+                <!-- Discount Calculator -->
+                <div class="tool-content" id="toolDiscount">
+                    <div class="tool-row">
+                        <label>Harga Asli (Rp)</label>
+                        <input type="text" id="discountPrice" placeholder="500.000" class="tool-input">
+                    </div>
+                    <div class="tool-row">
+                        <label>Diskon (%)</label>
+                        <input type="number" id="discountPercent" placeholder="25" class="tool-input" min="0" max="100" step="0.1">
+                    </div>
+                    <button class="tool-btn" id="btnCalcDiscount">Hitung Diskon</button>
+                    <div class="tool-result" id="discountResult"></div>
+                </div>
+
+                <!-- Loan Calculator -->
+                <div class="tool-content" id="toolLoan">
+                    <div class="tool-row">
+                        <label>Jumlah Pinjaman (Rp)</label>
+                        <input type="text" id="loanAmount" placeholder="100.000.000" class="tool-input">
+                    </div>
+                    <div class="tool-row">
+                        <label>Bunga per Tahun (%)</label>
+                        <input type="number" id="loanRate" placeholder="8.5" class="tool-input" min="0" max="100" step="0.1">
+                    </div>
+                    <div class="tool-row">
+                        <label>Jangka Waktu (Bulan)</label>
+                        <input type="number" id="loanTenor" placeholder="60" class="tool-input" min="1" max="600">
+                    </div>
+                    <button class="tool-btn" id="btnCalcLoan">Hitung Cicilan</button>
+                    <div class="tool-result" id="loanResult"></div>
+                </div>
+            </div>
+
+            <!-- Display -->
+            <div class="display-container">
+                <div class="expression-display" id="expressionDisplay"></div>
+                <div class="main-display-row">
+                    <span class="currency-prefix" id="currencyPrefix"></span>
+                    <input type="text" id="display" readonly placeholder="0">
+                </div>
+                <div class="format-indicator" id="formatIndicator">
+                    <span id="memoryIndicator" class="indicator-badge hidden">M</span>
+                    <span id="soundIndicator" class="indicator-badge">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Volume Slider (shown on sound indicator hover/click) -->
+            <div class="volume-slider-container" id="volumeSlider">
+                <label class="volume-label">Volume</label>
+                <input type="range" id="volumeRange" min="0" max="100" value="50" class="volume-range">
+                <span class="volume-value" id="volumeValue">50%</span>
+            </div>
+
+            <!-- Copy Toast -->
+            <div class="copy-toast" id="copyToast">Tersalin!</div>
+
+            <!-- Standard Buttons -->
+            <div class="buttons" id="standardButtons">
+                <button onclick="memoryClear()" class="function" data-key="function">MC</button>
+                <button onclick="memoryRecall()" class="function" data-key="function">MR</button>
+                <button onclick="memoryAdd()" class="function" data-key="function">M+</button>
+                <button onclick="memorySubtract()" class="function" data-key="function">M-</button>
+
+                <button onclick="clearDisplay()" class="clear" data-key="Escape">AC</button>
+                <button onclick="deleteLast()" class="clear" data-key="Backspace">DEL</button>
+                <button onclick="calculateSqrt()" class="function" data-key="function">&#8730;</button>
+                <button onclick="calculatePercent()" class="function" data-key="%">%</button>
+
+                <button onclick="appendNumber('7')" data-key="7">7</button>
+                <button onclick="appendNumber('8')" data-key="8">8</button>
+                <button onclick="appendNumber('9')" data-key="9">9</button>
+                <button onclick="appendOperator('/')" class="operator" data-key="/">&divide;</button>
+
+                <button onclick="appendNumber('4')" data-key="4">4</button>
+                <button onclick="appendNumber('5')" data-key="5">5</button>
+                <button onclick="appendNumber('6')" data-key="6">6</button>
+                <button onclick="appendOperator('*')" class="operator" data-key="*">&times;</button>
+
+                <button onclick="appendNumber('1')" data-key="1">1</button>
+                <button onclick="appendNumber('2')" data-key="2">2</button>
+                <button onclick="appendNumber('3')" data-key="3">3</button>
+                <button onclick="appendOperator('-')" class="operator" data-key="-">&minus;</button>
+
+                <button onclick="appendNumber('0')" class="zero" data-key="0">0</button>
+                <button onclick="appendDecimal()" data-key=".">.</button>
+                <button onclick="appendOperator('+')" class="operator" data-key="+">+</button>
+                <button onclick="calculateResult()" class="equals" data-key="Enter">=</button>
+            </div>
+
+            <!-- Scientific Buttons -->
+            <div class="buttons scientific-buttons hidden" id="scientificButtons">
+                <button onclick="sciFunc('sin')" class="function sci-fn">sin</button>
+                <button onclick="sciFunc('cos')" class="function sci-fn">cos</button>
+                <button onclick="sciFunc('tan')" class="function sci-fn">tan</button>
+                <button onclick="sciFunc('log')" class="function sci-fn">log</button>
+
+                <button onclick="sciFunc('ln')" class="function sci-fn">ln</button>
+                <button onclick="sciFunc('factorial')" class="function sci-fn">n!</button>
+                <button onclick="sciFunc('power')" class="function sci-fn">x<sup>y</sup></button>
+                <button onclick="sciConst('pi')" class="function sci-fn">&pi;</button>
+
+                <button onclick="sciConst('e')" class="function sci-fn">e</button>
+                <button onclick="sciFunc('abs')" class="function sci-fn">|x|</button>
+                <button onclick="sciFunc('inv')" class="function sci-fn">1/x</button>
+                <button onclick="sciFunc('pow2')" class="function sci-fn">x&sup2;</button>
+
+                <button onclick="clearDisplay()" class="clear" data-key="Escape">AC</button>
+                <button onclick="deleteLast()" class="clear" data-key="Backspace">DEL</button>
+                <button onclick="calculateSqrt()" class="function">&#8730;</button>
+                <button onclick="calculatePercent()" class="function" data-key="%">%</button>
+
+                <button onclick="appendNumber('7')" data-key="7">7</button>
+                <button onclick="appendNumber('8')" data-key="8">8</button>
+                <button onclick="appendNumber('9')" data-key="9">9</button>
+                <button onclick="appendOperator('/')" class="operator" data-key="/">&divide;</button>
+
+                <button onclick="appendNumber('4')" data-key="4">4</button>
+                <button onclick="appendNumber('5')" data-key="5">5</button>
+                <button onclick="appendNumber('6')" data-key="6">6</button>
+                <button onclick="appendOperator('*')" class="operator" data-key="*">&times;</button>
+
+                <button onclick="appendNumber('1')" data-key="1">1</button>
+                <button onclick="appendNumber('2')" data-key="2">2</button>
+                <button onclick="appendNumber('3')" data-key="3">3</button>
+                <button onclick="appendOperator('-')" class="operator" data-key="-">&minus;</button>
+
+                <button onclick="appendNumber('0')" class="zero" data-key="0">0</button>
+                <button onclick="appendDecimal()" data-key=".">.</button>
+                <button onclick="appendOperator('+')" class="operator" data-key="+">+</button>
+                <button onclick="calculateResult()" class="equals" data-key="Enter">=</button>
+            </div>
+
+            <!-- Currency Converter Panel -->
+            <div class="converter-panel hidden" id="converterPanel">
+                <div class="tool-row">
+                    <label>Jumlah</label>
+                    <input type="text" id="convertAmount" placeholder="1.000.000" class="tool-input">
+                </div>
+                <div class="converter-row">
+                    <div class="converter-col">
+                        <label>Dari</label>
+                        <select id="convertFrom" class="tool-select">
+                            <option value="IDR" selected>IDR (Rupiah)</option>
+                            <option value="USD">USD (Dolar AS)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="SGD">SGD (Dolar SG)</option>
+                            <option value="MYR">MYR (Ringgit)</option>
+                            <option value="JPY">JPY (Yen)</option>
+                            <option value="GBP">GBP (Poundsterling)</option>
+                            <option value="AUD">AUD (Dolar AU)</option>
+                            <option value="CNY">CNY (Yuan)</option>
+                            <option value="KRW">KRW (Won)</option>
+                            <option value="SAR">SAR (Riyal)</option>
+                        </select>
+                    </div>
+                    <button class="swap-btn" id="btnSwapCurrency" title="Tukar">&#8644;</button>
+                    <div class="converter-col">
+                        <label>Ke</label>
+                        <select id="convertTo" class="tool-select">
+                            <option value="IDR">IDR (Rupiah)</option>
+                            <option value="USD" selected>USD (Dolar AS)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="SGD">SGD (Dolar SG)</option>
+                            <option value="MYR">MYR (Ringgit)</option>
+                            <option value="JPY">JPY (Yen)</option>
+                            <option value="GBP">GBP (Poundsterling)</option>
+                            <option value="AUD">AUD (Dolar AU)</option>
+                            <option value="CNY">CNY (Yuan)</option>
+                            <option value="KRW">KRW (Won)</option>
+                            <option value="SAR">SAR (Riyal)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="tool-btn" id="btnConvert">Konversi</button>
+                <div class="tool-result" id="convertResult"></div>
+                <p class="converter-note">* Kurs estimasi offline, bukan kurs real-time</p>
+            </div>
+
+            <!-- Keyboard shortcut hint -->
+            <div class="keyboard-hint">
+                <span>Keyboard: 0-9, +, -, *, /, Enter, Esc, Backspace</span>
+            </div>
+        </div>
+
+        <!-- Resize handle -->
+        <div class="resize-handle" id="resizeHandle">
+            <svg width="12" height="12" viewBox="0 0 12 12"><path d="M11 1L1 11M11 5L5 11M11 9L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+    </div>
+
+    <!-- Minimized state -->
+    <div class="minimized-bar" id="minimizedBar">
+        <span>Kalkulator Indonesia Pro</span>
+        <button class="title-btn" id="btnRestore" title="Restore">&#9633;</button>
     </div>
 
     <script src="script.js"></script>
